@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>결혼 질문</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body, html {
+    width: 100%;
+    height: 100%;
+    font-family: "Malgun Gothic", sans-serif;
+  }
+
+  /* 공통 화면 스타일 */
+  .screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  /* 초기 질문 화면 */
+  #question {
+    background-color: #ffe6f0;
+  }
+
+  #question h1 {
+    font-size: 4vw;
+    color: #ff4d94;
+    margin-bottom: 5vh;
+    text-align: center;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 5vw;
+  }
+
+  .buttons button {
+    padding: 2vh 5vw;
+    font-size: 2.5vw;
+    border: none;
+    border-radius: 1vw;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .buttons button:hover { transform: scale(1.1); }
+
+  .yes { background-color: #ff66b3; color: white; }
+  .no { background-color: #ffcccc; color: #333; }
+
+  /* 예 클릭 후 편지 화면 */
+  #letter {
+    background-color: #fff0f5;
+    color: #d6006c;
+    font-size: 3vw;
+    text-align: center;
+    display: none;
+    padding: 5vw;
+  }
+
+  /* 아니요 클릭 후 도배 화면 */
+  #escape {
+    background-color: black;
+    color: red;
+    font-family: "궁서", monospace;
+    font-size: 4vw;
+    display: none;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #escape span {
+    margin: 1vw;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- 초기 질문 화면 -->
+<div class="screen" id="question">
+  <h1>저와 결혼해 주시겠습니까?</h1>
+  <div class="buttons">
+    <button class="yes" onclick="showLetter()">예</button>
+    <button class="no" onclick="showEscape()">아니요</button>
+  </div>
+</div>
+
+<!-- 예 클릭 후 편지 화면 -->
+<div class="screen" id="letter">
+  💌 축하합니다! 💖<br><br>
+  우리의 결혼을 진심으로 축하합니다.<br>
+  앞으로 행복하게 함께 걸어가요!
+</div>
+
+<!-- 아니요 클릭 후 도배 화면 -->
+<div id="escape"></div>
+
+<script>
+function showLetter() {
+  document.getElementById('question').style.display = 'none';
+  document.getElementById('letter').style.display = 'flex';
+}
+
+function showEscape() {
+  document.getElementById('question').style.display = 'none';
+  const escapeDiv = document.getElementById('escape');
+  escapeDiv.style.display = 'flex';
+
+  // 화면 전체에 문구 도배
+  const rows = Math.ceil(window.innerHeight / 50);
+  const cols = Math.ceil(window.innerWidth / 300);
+  for(let i=0; i<rows*cols; i++){
+    const span = document.createElement('span');
+    span.textContent = '나한테서 도망가려고?';
+    escapeDiv.appendChild(span);
+  }
+}
+</script>
+
+</body>
+</html>
